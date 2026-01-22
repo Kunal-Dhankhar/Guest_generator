@@ -540,10 +540,10 @@ def generate_accounts():
     # Validate and convert count
     try:
         count = int(count)
-        if count > 15:
-            count = 15
+        if count > 999999:
+            count = 100000
         if count < 1:
-            count = 1
+            count = 100000
     except:
         count = 1
     
@@ -602,7 +602,7 @@ def home():
     return jsonify({
         "message": "FreeFire Account Generator API - FULL LOGIN ONLY",
         "endpoint": "/gen?name=NAME&count=COUNT&region=REGION",
-        "max_count": 15,
+        "max_count": 999999,
         "available_regions": list(REGION_LANG.keys()),
         "note": "Complete account creation with ALL steps: register -> token -> major register -> major login -> getlogindata"
     })
